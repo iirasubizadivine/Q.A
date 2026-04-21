@@ -84,7 +84,7 @@ test('returns false for empty string', () => {
   const result = isValidPassword(password);
   expect(result).toBe(false);
 });
-// Arrange: Set sentence and a word that exists
+// Arrange
 const text = "The quick brown fox";
 const word = "quick";
 // Act
@@ -92,31 +92,31 @@ const result1= containsWord(text, word);
 // Assert
 console.assert(result1 === true, "Standard positive case failed");
 
-// Arrange: Set a word that does NOT exist
+// Arrange
 const wordMissing = "lazy";
 // Act
 const result2= containsWord(text, wordMissing);
 // Assert
 console.assert(result === false, "Negative case failed");
-// Arrange: Word is at the very beginning
+// Arrange
  const startWord = "The";
 // Act
 const result3= containsWord(text, startWord);
 // Assert
 console.assert(result3=== true, "Start of string failed");
-// Arrange: Use a different case than what's in the string
+// Arrange
 const upperWord = "QUICK";
 // Act
 const result4 = containsWord(text, upperWord);
-// Assert: Should be false (native .includes is case-sensitive)
+// Assert
 console.assert(result4=== false, "Case sensitivity test failed");
-// Arrange: Search for an empty string
+// Arrange
 const emptySearch = "";
 // Act
 const result5= containsWord(text, emptySearch);
-// Assert: .includes('') always returns true
+// Assert
 console.assert(result5=== true, "Empty search failed");
-// Arrange: Start with an array and an item
+// Arrange
 const list = [1, 2];
 const newItem = 3;
 // Act
@@ -127,21 +127,21 @@ const emptyList = [];
 const item = "A";
 const result7= addItem(emptyList, item);
 console.assert(result7.length === 1 && result7[0] === "A", "Add to empty failed");
-// Arrange: Add an item that already exists
+// Arrange
 const dupList = ["apple"];
 const dupItem = "apple";
 // Act
 const result8 = addItem(dupList, dupItem);
-// Assert: Standard .push allows duplicates
+// Assert
 console.assert(result8.length === 2, "Duplicate add failed");
-// Arrange: Add an object to an array of numbers
+// Arrange
 const mixList = [1, 2];
 const obj = { id: 3 };
 // Act
 const result9 = addItem(mixList, obj);
 // Assert
 console.assert(typeof result9[2] === "object", "Mixed type add failed");
-// Arrange: Add null to the array
+// Arrange
 const nullList = [1];
 // Act
 const result10= addItem(nullList, null);
